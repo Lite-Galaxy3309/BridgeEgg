@@ -1,0 +1,18 @@
+name: ${project.name}
+version: ${project.version}
+main: com.minecwork.bridgeegg.BridgeEggPlugin
+api-version: '1.20'
+description: ${project.description}
+author: minecwork
+
+commands:
+  bridgeegg:
+    description: BridgeEgg admin commands (reload / clear / info / check)
+    usage: /bridgeegg <reload|clear|info|check>
+    permission: bridgeegg.admin
+    aliases: [begg]
+
+permissions:
+  bridgeegg.admin:
+    description: Allows reloading the config and clearing active bridges
+    default: op

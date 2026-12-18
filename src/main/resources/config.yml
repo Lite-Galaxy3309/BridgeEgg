@@ -1,0 +1,54 @@
+# ============================================================
+#  BridgeEgg  -  Paper 1.20.1
+# ============================================================
+#  Anything changed here needs /bridgeegg reload (or a restart).
+
+bridge:
+  # Total number of blocks placed per bridge.
+  #  - flat throw (looking straight ahead) : 64 blocks in a straight line
+  #  - looking down / up (staircase)       : 64 blocks total,
+  #    spent as full cycles of (diagonal step + straight step),
+  #    so the run is 32 forward / 32 vertical.
+  length: 64
+
+  # Block the bridge is made of.
+  material: COBBLESTONE
+
+  # true  -> only the 1-block-wide walking surface is placed (recommended)
+  # false -> a 3-block-tall wall is placed at every step
+  single-layer: true
+
+  # How long (in ticks, 20 = 1s) a block stays before it may start vanishing.
+  # 6000 ticks = 5 minutes.
+  lifetime-ticks: 6000
+
+  # Vanishing is done from the near end towards the far end.
+  # Ticks between the removal of two neighbouring blocks.
+  # 10 -> the whole 64-block path is gone in ~32s after the 5 minutes are up.
+  remove-interval-ticks: 10
+
+  # true  -> blocks are removed without block-update physics (no sand/gravel
+  #          chain reactions, slightly cheaper). Recommended.
+  # false -> vanilla physics are triggered on removal.
+  remove-without-physics: true
+
+  # Stop building when a block cannot be placed (solid obstacle). The path that
+  # was built before the obstacle stays.
+  stop-at-obstacle: true
+
+messages:
+  # Send the thrower a short chat line after a bridge is built.
+  send-feedback: true
+
+diagnostics:
+  # Send a chat hint the first time a BridgeEgg recipe matches but the grid is
+  # still incomplete / wrong, e.g.
+  # "【搭桥蛋】配方：中间 1 个普通鸡蛋 + 外围 8 格各 1 组（64 个）圆石".
+  # Without this, "requirement not met" and "recipe missing" both just look like
+  # an empty result slot. One message per player per crafting screen.
+  warn-on-invalid-grid: true
+
+  # Log every rejected grid (all 9 slots, materials and amounts) to the console.
+  # Turn this on when a player reports "the recipe does not work" - the log then
+  # shows exactly what the server saw, which settles the question in one attempt.
+  log-rejected-grids: false
